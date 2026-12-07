@@ -5,6 +5,7 @@ import { divisionByZeroChecks } from "./checks/division-by-zero-checks"
 import { coreInflatorChecks } from "./checks/core-inflator-checks"
 import { undefinedSignatureChecks } from "./checks/undefined-signature-checks"
 import { measurementUnitChecks } from "./checks/measurement-unit-checks"
+import { shallowTestCheck } from "./checks/shallow-test-check"
 import { sharedShapeChecks } from "./checks/shared-shape-checks"
 import { diffLineChecks } from "./checks/diff-line-checks"
 import { handbookLineChecks } from "./checks/handbook-line-checks"
@@ -30,6 +31,7 @@ export const allChecks: Check[] = [
   ...diffLineChecks,
   ...packageJsonChecks,
   ...astChecks,
+  shallowTestCheck,
   ...divisionByZeroChecks,
   ...coreInflatorChecks,
   ...undefinedSignatureChecks,

@@ -58,6 +58,15 @@ bun "$CHECKER_REPO/lib/cli/check.ts" --pr tscircuit/core#5888 --at c9abe2fd45212
 
 `handbook/review-undefined-signature` is an advisory warning across repositories when added TypeScript function annotations explicitly accept or return `undefined`. It covers direct types, unions, inline parameter object fields, and `Promise<T | undefined>`. It does not flag plain `?` optional parameters, standalone stored-data types, inferred types, or untouched annotation lines. Expected absence (such as a lookup miss) can be correct; prefer a required input when the caller can handle absence, or a distinct error when the operation actually failed.
 
+## Shallow tests
+
+`tests/keep-tests-shallow` warns on new assertion loops inside tests or on
+assertions hidden in helpers declared in a test file. Prefer direct
+`expect(actual).toBe(expected)` calls so each input and expected result is
+visible. Setup-only loops, helpers that just build fixtures, and built-in
+`test.each` are not flagged. This is a heuristic for conventional
+`.test.*` and `.spec.*` JS/TS files, not a CI gate.
+
 ## Code-mode API
 
 Import the API from `lib/index.ts` in a clone, or from the package after adding it to a Bun project with `bun add github:tscircuit/tscircuit-pullrequest-deterministic-checks`.
