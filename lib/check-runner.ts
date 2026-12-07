@@ -10,6 +10,7 @@ import { diffLineChecks } from "./checks/diff-line-checks"
 import { handbookLineChecks } from "./checks/handbook-line-checks"
 import { packageJsonChecks } from "./checks/package-json-checks"
 import { prBodyChecks } from "./checks/pr-body-checks"
+import { propsSchemaCheck } from "./checks/props-schema-check"
 import { ciWorkflowChecks } from "./checks/ci-workflow-checks"
 import { repoToolingChecks } from "./checks/repo-tooling-checks"
 import { createLocalSource } from "./sources/local-source"
@@ -35,6 +36,7 @@ export const allChecks: Check[] = [
   ...undefinedSignatureChecks,
   ...sharedShapeChecks,
   ...measurementUnitChecks,
+  propsSchemaCheck,
   ...prBodyChecks,
 ]
 

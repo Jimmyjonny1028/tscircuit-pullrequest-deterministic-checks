@@ -30,6 +30,7 @@ Recurring comments from ShiboSoftwareDev and seveibar on @0hmX's tscircuit PRs, 
 | `docs/review-readme-change` | Seve asked the author to self-review and pointed to the README change. | [pcb-viewer#1234](https://github.com/tscircuit/pcb-viewer/pull/1234#pullrequestreview-6090744804) |
 | `handbook/one-function-per-file` | User-requested blocking rule: keep top-level function implementations in separate files. It only reports when the diff changes a definition or its signature. | General |
 | `correctness/possible-division-by-zero` | "this divides by distance without guarding against zero-length segments" (Shibo) | [pcb-viewer#1234](https://github.com/tscircuit/pcb-viewer/pull/1234#discussion_r4725626111) |
+| `props/prefer-object-refinement` | Seve asked to keep the standard Zod object shape and use a refinement for cross-field validation. Props-only advisory: newly added exported inline object unions. | [props#1106](https://github.com/tscircuit/props/pull/1106#pullrequestreview-6223608050) |
 
 ## Not automatable (judgment)
 
